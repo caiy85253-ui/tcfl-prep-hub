@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞簡報提示詞生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; background: #f8fafc; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 9px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    button.sec { background: #475569; margin-left: 8px; }
+    .nav { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="index.html">← 返回備課系統首頁</a></div>
+  <h2>1. 生詞簡報製作提示詞生成器</h2>
+
+  <label>生詞（可輸入多個，用逗號分隔）</label>
+  <input id="words" value="預約、取消、準時" />
+
+  <label>學習者程度</label>
+  <select id="level">
+    <option value="初級（A1-A2）">初級（A1-A2）</option>
+    <option value="中級（B1-B2）" selected>中級（B1-B2）</option>
+    <option value="高級（C1）">高級（C1）</option>
+  </select>
+
+  <label>學習者母語背景</label>
+  <input id="l1" value="英語／日語" />
+
+  <button onclick="gen()">生成提示詞</button>
+  <button class="sec" onclick="copyOut()">一鍵複製</button>
+
+  <label>生成的簡報提示詞</label>
+  <textarea id="out" rows="10"></textarea>
+
+  <script>
+    function gen() {
+      const words = document.getElementById("words").value.trim();
+      const level = document.getElementById("level").value;
+      const l1 = document.getElementById("l1").value.trim();
+      document.getElementById("out").value =
+`請擔任對外華語教學簡報企劃，為「${level}」、母語背景為「${l1}」的學生設計一份生詞教學簡報大綱，目標生詞為：「${words}」。
+
+請針對每個生詞依序規劃簡報投影片內容：
+1. 詞彙基本資訊（繁體中文、注音、拼音、詞性、簡明定義）
+2. 情境例句（貼近日常生活，附中文與翻譯）
+3. 搭配詞與常見用法
+4. 簡短課堂互動問答或填空練習題（含答案）
+
+請以清楚的投影片分頁架構輸出，語言精簡適合放進簡報。`;
+    }
+    function copyOut() {
+      const el = document.getElementById("out");
+      el.select();
+      document.execCommand("copy");
+      alert("已複製提示詞");
+    }
+    gen();
+  </script>
+</body>
+</html>

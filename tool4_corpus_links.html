@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教材比對資料庫連結</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; background: #f8fafc; }
+    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    input { padding: 8px; width: 65%; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    li { margin: 10px 0; }
+    .nav { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="index.html">← 返回備課系統首頁</a></div>
+  <h2>4. 教材比對資料庫與等級查詢連結</h2>
+
+  <div class="box">
+    <strong>快速查詢詞彙（開啟萌典比對釋義與用法）</strong><br /><br />
+    <input id="kw" placeholder="輸入詞彙，例如：安排" />
+    <button onclick="openMoedict()">查詢萌典</button>
+  </div>
+
+  <div class="box">
+    <strong>常用華語分級與教材參考資源</strong>
+    <ul>
+      <li><a href="https://www.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院（TBCL 臺灣華語文能力基準相關資訊）</a></li>
+      <li><a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">華語文能力測驗（TOCFL）官方網站</a></li>
+      <li><a href="https://huayuworld.org/" target="_blank" rel="noopener">全球華文網（華語教材與教學資源）</a></li>
+      <li><a href="https://www.moedict.tw/" target="_blank" rel="noopener">萌典（詞彙釋義與例句查詢）</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function openMoedict() {
+      const kw = encodeURIComponent(document.getElementById("kw").value.trim());
+      if (!kw) return alert("請先輸入詞彙");
+      window.open(`https://www.moedict.tw/${kw}`, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>

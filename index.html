@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 輔助華語備課系統</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; background: #f8fafc; color: #1e293b; }
+    h1 { margin-bottom: 8px; }
+    .sub { color: #64748b; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 12px; color: #2563eb; font-weight: 600; margin-bottom: 6px; }
+    .title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .desc { font-size: 14px; color: #475569; margin-bottom: 16px; line-height: 1.45; }
+    a.btn { display: inline-block; text-align: center; text-decoration: none; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 14px; }
+    a.btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>AI 輔助華語備課系統</h1>
+  <p class="sub">整合提示詞生成、教材查詢、課堂活動與自創教學小工具</p>
+  <div class="grid" id="toolGrid"></div>
+
+  <script>
+    // 請將下方連結替換為你實際部署的 GitHub Pages 與 Streamlit Cloud 網址
+    const TOOLS = [
+      { tag: "基礎 1・HTML", title: "生詞簡報提示詞生成器", desc: "快速產出生詞教學簡報 AI 提示詞並一鍵複製。", url: "tool1_vocab_ppt.html" },
+      { tag: "基礎 2・HTML", title: "語法點簡報提示詞生成器", desc: "依形式、意義、功能架構生成語法簡報提示詞。", url: "tool2_grammar_ppt.html" },
+      { tag: "基礎 3・HTML", title: "生詞示意圖／影片提示詞生成器", desc: "產出適合生圖／生影片工具的無文字示意提示詞。", url: "tool3_visual_prompt.html" },
+      { tag: "基礎 4・HTML", title: "教材比對資料庫連結", desc: "整合國教院等級查詢、詞表與辭典快速檢索入口。", url: "tool4_corpus_links.html" },
+      { tag: "基礎 5・Streamlit", title: "Information Gap 工作單生成器", desc: "輸入資訊對照表，自動產出學生 A / 學生 B 互補工作單。", url: "https://your-infogap-app.streamlit.app" },
+      { tag: "自創 A・HTML", title: "漢字筆順與辭典查詢器", desc: "輸入單字一鍵開啟國教院筆順與萌典查詢頁面。", url: "tool6_hanzi_lookup.html" },
+      { tag: "自創 B・Streamlit", title: "課文生詞挖空練習卷生成器", desc: "貼上課文與生詞，自動產出挖空測驗卷與解答。", url: "https://your-cloze-app.streamlit.app" },
+      { tag: "自創 C・Streamlit", title: "課堂分組與抽籤器", desc: "輸入名單一鍵隨機分組或抽點同學回答。", url: "https://your-group-app.streamlit.app" }
+    ];
+
+    const grid = document.getElementById("toolGrid");
+    TOOLS.forEach(t => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <div>
+          <div class="tag">${t.tag}</div>
+          <div class="title">${t.title}</div>
+          <div class="desc">${t.desc}</div>
+        </div>
+        <a class="btn" href="${t.url}" target="_blank" rel="noopener">開啟工具</a>
+      `;
+      grid.appendChild(div);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>語法點簡報提示詞生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; background: #f8fafc; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 9px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    button.sec { background: #475569; margin-left: 8px; }
+    .nav { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="index.html">← 返回備課系統首頁</a></div>
+  <h2>2. 語法點簡報製作提示詞生成器</h2>
+
+  <label>目標語法點／句型</label>
+  <input id="grammar" value="一……就……" />
+
+  <label>參考例句</label>
+  <input id="sample" value="他下課一回家就寫功課。" />
+
+  <label>學生程度</label>
+  <select id="level">
+    <option value="初級">初級</option>
+    <option value="中級" selected>中級</option>
+    <option value="高級">高級</option>
+  </select>
+
+  <button onclick="gen()">生成提示詞</button>
+  <button class="sec" onclick="copyOut()">一鍵複製</button>
+
+  <label>生成的語法簡報提示詞</label>
+  <textarea id="out" rows="11"></textarea>
+
+  <script>
+    function gen() {
+      const g = document.getElementById("grammar").value.trim();
+      const s = document.getElementById("sample").value.trim();
+      const lv = document.getElementById("level").value;
+      document.getElementById("out").value =
+`請為「${lv}」華語課程設計一份語法教學簡報大綱，目標語法為「${g}」，參考例句為「${s}」。
+
+請依「形式（Form）→ 意義（Meaning）→ 功能（Function）」安排簡報頁數：
+1. 情境導入：用 2 句自然對話帶出語法
+2. 結構公式與規則（含主語一致或限制條件提醒）
+3. 3 組生活化例句
+4. 常見偏誤示範與修正（標示 ❌ 與 ✅）
+5. 半控制與自由口說練習題
+
+請以簡報投影片條列方式呈現，方便直接貼入簡報工具。`;
+    }
+    function copyOut() {
+      const el = document.getElementById("out");
+      el.select();
+      document.execCommand("copy");
+      alert("已複製提示詞");
+    }
+    gen();
+  </script>
+</body>
+</html>

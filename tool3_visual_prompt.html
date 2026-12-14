@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意圖／影片提示詞生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; background: #f8fafc; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 9px 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    button.sec { background: #475569; margin-left: 8px; }
+    .nav { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="index.html">← 返回備課系統首頁</a></div>
+  <h2>3. 生詞示意表徵圖／影片提示詞生成器</h2>
+
+  <label>生詞中文意思／情境描述</label>
+  <input id="meaning" value="迷路、在街頭看地圖困惑" />
+
+  <label>產出類型</label>
+  <select id="mediaType">
+    <option value="示意圖片（Image）">示意圖片（Image）</option>
+    <option value="短影片（Video）">短影片（Video）</option>
+  </select>
+
+  <label>視覺風格</label>
+  <select id="style">
+    <option value="clean flat vector illustration, bright educational style">簡潔扁平插畫（教學風）</option>
+    <option value="realistic candid photography, natural lighting">寫實自然攝影風</option>
+    <option value="3D cartoon character style, friendly look">3D 可愛角色風格</option>
+  </select>
+
+  <button onclick="gen()">生成提示詞</button>
+  <button class="sec" onclick="copyOut()">一鍵複製</button>
+
+  <label>生圖／生影片 Prompt（可直接複製使用）</label>
+  <textarea id="out" rows="7"></textarea>
+
+  <script>
+    function gen() {
+      const meaning = document.getElementById("meaning").value.trim();
+      const mediaType = document.getElementById("mediaType").value;
+      const style = document.getElementById("style").value;
+      const motion = mediaType.includes("影片")
+        ? "smooth camera movement, clear action sequence showing the concept clearly,"
+        : "single clear focal subject, clean background,";
+
+      document.getElementById("out").value =
+`[${mediaType} Prompt]
+${motion} ${style}, depicting the concept of "${meaning}". No text, no watermarks, no cluttered labels, high clarity for language learning flashcards.`;
+    }
+    function copyOut() {
+      const el = document.getElementById("out");
+      el.select();
+      document.execCommand("copy");
+      alert("已複製提示詞");
+    }
+    gen();
+  </script>
+</body>
+</html>

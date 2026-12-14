@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漢字筆順與辭典查詢器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; background: #f8fafc; }
+    .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    input { padding: 8px; width: 220px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; margin-left: 6px; }
+    .char-list { margin-top: 16px; }
+    .char-item { display: inline-block; margin: 6px; padding: 10px 14px; background: #eff6ff; border-radius: 6px; }
+    .nav { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="index.html">← 返回備課系統首頁</a></div>
+  <h2>6. 自創工具 A：漢字筆順與查詢捷徑器</h2>
+  <p>針對非漢字圈學習者容易寫錯筆順或混淆單字，輸入生詞後快速產生各字查詢連結。</p>
+
+  <div class="box">
+    <input id="hanziInput" value="準備出發" placeholder="輸入中文字詞" />
+    <button onclick="buildLinks()">產生查詢連結</button>
+    <div class="char-list" id="result"></div>
+  </div>
+
+  <script>
+    function buildLinks() {
+      const raw = document.getElementById("hanziInput").value.trim();
+      const chars = [...raw].filter(ch => /[一-鿿]/.test(ch));
+      const box = document.getElementById("result");
+      if (!chars.length) {
+        box.innerHTML = "<p>請輸入至少一個中文字。</p>";
+        return;
+      }
+      box.innerHTML = chars.map(ch => {
+        const enc = encodeURIComponent(ch);
+        return `
+          <div class="char-item">
+            <strong>${ch}</strong>：
+            <a href="https://stroke-order.learningweb.moe.edu.tw/dictView.do?name=${enc}" target="_blank" rel="noopener">國教院筆順</a> |
+            <a href="https://www.moedict.tw/${enc}" target="_blank" rel="noopener">萌典</a>
+          </div>
+        `;
+      }).join("");
+    }
+    buildLinks();
+  </script>
+</body>
+</html>
